@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مولّد سيرة ذاتية عربي — CV جاهز في دقايق | مو تك</title>
+<meta name="description" content="اكتب بياناتك وشوف السيرة الذاتية بتتكوّن قدامك، واطبعها PDF نضيف — عربي RTL، من غير سيرفر ولا حساب.">
+<style>
+  :root {
+    --ink: #12171f;
+    --muted: #5d6b7d;
+    --line: #dfe5ec;
+    --bg: #eef1f5;
+    --card: #fff;
+    --brand: #0f7a5f;
+    --brand-soft: #e6f4ef;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", system-ui, sans-serif;
+    line-height: 1.7;
+  }
+  header.bar { display: flex; align-items: center; gap: 12px; padding: 16px 20px; max-width: 1180px; margin: 0 auto; }
+  .mark { width: 40px; height: 40px; border-radius: 12px; background: var(--brand); color: #fff; display: grid; place-items: center; font-weight: 700; }
+  header h1 { font-size: 19px; margin: 0; }
+  header p { margin: 0; font-size: 12.5px; color: var(--muted); }
+
+  .layout { max-width: 1180px; margin: 0 auto; padding: 0 20px 40px; display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 980px) { .layout { grid-template-columns: minmax(0, 420px) minmax(0, 1fr); align-items: start; } }
+
+  .form-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+  .form-card h2 { font-size: 15px; margin: 0 0 10px; }
+  fieldset { border: 0; padding: 0; margin: 0 0 6px; }
+  legend { font-size: 13px; color: var(--muted); padding: 0; margin-bottom: 4px; }
+  label { display: block; font-size: 12.5px; color: var(--muted); margin: 10px 0 4px; }
+  input[type="text"], input[type="month"], textarea, select {
+    width: 100%; font: inherit; font-size: 13.5px; padding: 9px 11px;
+    border: 1px solid var(--line); border-radius: 10px; background: #fbfcfd; color: var(--ink);
+  }
+  textarea { min-height: 68px; resize: vertical; }
+  .row2 { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .item { border: 1px solid var(--line); border-radius: 12px; padding: 10px; margin-top: 10px; background: #fafbfd; }
+  .item-head { display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; color: var(--muted); }
+  .item-head button { border: 0; background: #f1f4f8; color: #b42318; border-radius: 8px; padding: 3px 8px; font: inherit; font-size: 12px; cursor: pointer; }
+  .add { width: 100%; margin-top: 10px; padding: 9px; border: 1px dashed #b9c4d1; background: #fff; border-radius: 10px; font: inherit; font-size: 13px; color: var(--brand); cursor: pointer; }
+  .actions { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+  .actions button { flex: 1; min-width: 140px; padding: 12px; font: inherit; font-weight: 600; border-radius: 12px; border: 0; cursor: pointer; }
+  .actions .primary { background: var(--brand); color: #fff; }
+  .actions .ghost { background: var(--brand-soft); color: var(--brand); }
+  .score { font-size: 12.5px; color: var(--muted); margin: 10px 0 0; }
+
+  /* ---------- ورقة السيرة ---------- */
+  .paper-wrap { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 8px; }
+  .sheet {
+    background: #fff;
+    padding: 26px 30px;
+    max-width: 210mm;
+    margin: 0 auto;
+    font-size: 13px;
+    line-height: 1.75;
+    color: #101820;
+  }
+  .sheet .cv-name { font-size: 26px; font-weight: 700; margin: 0; letter-spacing: -0.2px; }
+  .sheet .cv-title { font-size: 14px; color: var(--brand); margin: 2px 0 8px; font-weight: 600; }
+  .sheet .cv-contact { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: #45525f; margin: 0 0 6px; padding: 0; list-style: none; }
+  .sheet .cv-contact a { color: #45525f; text-decoration: none; }
+  .sheet .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+  .sheet hr { border: 0; border-top: 2px solid var(--brand); margin: 10px 0 14px; }
+  .sheet h3 {
+    font-size: 13px; margin: 16px 0 6px; color: var(--brand);
+    border-bottom: 1px solid #dbe3ea; padding-bottom: 3px; letter-spacing: 0.2px;
+  }
+  .sheet h3:first-of-type { margin-top: 4px; }
+  .sheet p { margin: 0 0 6px; }
+  .sheet .entry { margin-bottom: 10px; break-inside: avoid; }
+  .sheet .entry-top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+  .sheet .entry-role { font-weight: 700; font-size: 13.5px; }
+  .sheet .entry-org { color: #3d4a57; font-size: 12.5px; }
+  .sheet .entry-date { color: #6a7787; font-size: 11.5px; white-space: nowrap; }
+  .sheet ul { margin: 4px 18px 0 0; padding: 0; }
+  .sheet ul li { margin-bottom: 2px; }
+  .sheet .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .sheet .chips li { background: #f0f4f8; border-radius: 6px; padding: 2px 8px; font-size: 12px; }
+  .sheet .lang-line { display: flex; gap: 8px; }
+  .sheet .lang-level { color: #6a7787; }
+
+  footer.site { max-width: 1180px; margin: 0 auto; padding: 0 20px 40px; font-size: 12.5px; color: var(--muted); text-align: center; }
+  footer.site a { color: var(--muted); }
+
+  /* ---------- الطباعة ---------- */
+  @page { size: A4; margin: 12mm; }
+  @media print {
+    body { background: #fff; }
+    header.bar, .form-card, footer.site { display: none !important; }
+    .paper-wrap { border: 0; padding: 0; border-radius: 0; background: #fff; }
+    .layout { display: block; padding: 0; max-width: none; }
+    .sheet { padding: 0; max-width: none; font-size: 11.5pt; box-shadow: none; border: 0; }
+    .sheet h3 { break-after: avoid; }
+    a { color: inherit; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="mark">م</div>
+  <div>
+    <h1>مولّد سيرة ذاتية</h1>
+    <p>اكتب بياناتك، شوف السيرة بتتكوّن، واطبعها PDF — عربي، نضيف، من غير حساب.</p>
+  </div>
+</header>
+
+<div class="layout">
+  <form class="form-card" id="form" autocomplete="off">
+    <h2>بياناتك</h2>
+
+    <label for="name">الاسم</label>
+    <input type="text" id="name" placeholder="محمد أحمد">
+
+    <label for="title">المسمى الوظيفي</label>
+    <input type="text" id="title" placeholder="مطوّر واجهات أمامية">
+
+    <div class="row2">
+      <div>
+        <label for="phone">الموبايل</label>
+        <input type="text" id="phone" placeholder="+20 122 073 0161">
+      </div>
+      <div>
+        <label for="email">البريد</label>
+        <input type="text" id="email" placeholder="name@mail.com">
+      </div>
+    </div>
+    <div class="row2">
+      <div>
+        <label for="city">المدينة</label>
+        <input type="text" id="city" placeholder="القاهرة، مصر">
+      </div>
+      <div>
+        <label for="link">لينك (لينكدإن/بورتفوليو)</label>
+        <input type="text" id="link" placeholder="linkedin.com/in/...">
+      </div>
+    </div>
+
+    <label for="summary">نبذة قصيرة</label>
+    <textarea id="summary" placeholder="سطرين عن خبرتك وأقوى حاجة بتعملها."></textarea>
+
+    <fieldset>
+      <legend>الخبرة</legend>
+      <div id="experience-list"></div>
+      <button type="button" class="add" data-add="experience">+ أضف خبرة</button>
+    </fieldset>
+
+    <fieldset>
+      <legend>التعليم</legend>
+      <div id="education-list"></div>
+      <button type="button" class="add" data-add="education">+ أضف تعليم</button>
+    </fieldset>
+
+    <label for="skills">المهارات (افصل بفاصلة)</label>
+    <input type="text" id="skills" placeholder="JavaScript, React, Figma">
+
+    <label for="languages">اللغات (الاسم والمستوى بين قوسين)</label>
+    <input type="text" id="languages" placeholder="العربية (أم), الإنجليزية (جيد)">
+
+    <div class="actions">
+      <button type="button" class="primary" id="print">اطبع / نزّل PDF</button>
+      <button type="button" class="ghost" id="reset">ابدأ من الأول</button>
+    </div>
+    <p class="score" id="score"></p>
+    <p class="score">لو ظهرت لك نافذة الطباعة، اختار "حفظ كـPDF" — الطول A4 والهوامش مضبوطة تلقائي.</p>
+  </form>
+
+  <div class="paper-wrap">
+    <article class="sheet" id="sheet"></article>
+  </div>
+</div>
+
+<footer class="site">
+  أداة مجانية من مو تك · <a href="https://github.com/motechacademyeg">GitHub</a>
+</footer>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>
