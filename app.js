@@ -230,8 +230,8 @@ function writeFields() {
 }
 
 function refresh(rerenderItems = true) {
+  readFields();
   if (rerenderItems) {
-    readFields();
     renderItems('experience');
     renderItems('education');
   }
